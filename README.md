@@ -57,7 +57,7 @@ Include the required header under `include/angulora/trigonometry/` and compile t
 
 ## Validation
 
-The test suite includes direct checks for all eight callable APIs, independent numerical references, boundary cases, C99 builds for every public header, and an aggregate C++ header/link smoke. Current host, sanitizer, hardware, performance and memory evidence is reported in [Testing](docs/TESTING.md) and [Performance](docs/PERFORMANCE.md). Previous ESP32-S3 execution is historical evidence for the pre-namespace revision; the current namespaced revision is `HW NOT VERIFIED`.
+The test suite includes direct checks for all eight callable APIs, independent numerical references, boundary cases, C99 builds for every public header, and an aggregate C++ header/link smoke. Current host, sanitizer, hardware, performance and memory evidence is reported in [Testing](docs/TESTING.md) and [Performance](docs/PERFORMANCE.md). Earlier ESP32-S3 execution is historical evidence; current hardware status is `HW NOT VERIFIED`.
 
 CORDIC error values are empirical maxima from a documented deterministic sample, not global proofs. See the [family guide](docs/FAMILY_GUIDE.md) for selecting operations and their limitations.
 

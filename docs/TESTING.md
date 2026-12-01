@@ -45,9 +45,9 @@ The installed CMake package was consumed through `find_package(Angulora 0.2 CONF
 
 ## ESP32-S3
 
-Historical pre-namespace evidence: an ESP32-S3 revision 0.2 run printed `ANGULORA_ALL9_PASS` after checking eight callable APIs plus the `angulora_cpx_q` value type. It used ESP-IDF 5.5.1, Xtensa GCC 14.2.0, `-O2`, and 240 MHz. The same audit test source exercised the seeded numerical campaign. The previous run changed only its application partition after inspecting the layout and restored the original application image; persistent data and other partitions were not modified.
+Historical ESP32-S3 evidence: a revision 0.2 run printed `ANGULORA_ALL9_PASS` after checking eight callable APIs plus the `angulora_cpx_q` value type. It used ESP-IDF 5.5.1, Xtensa GCC 14.2.0, `-O2`, and 240 MHz. The same audit test source exercised the seeded numerical campaign.
 
-Current namespaced revision: **HW NOT VERIFIED**. No authorized ESP32-S3 was identified during the current session, so no current firmware build, flash, or execution is claimed. Current cycle and memory results are not inferred from the historical run. The dedicated ESP-IDF validation project is in `tests/esp32/` and can be built with ESP-IDF 5.5.1 and its target toolchain using `idf.py build`.
+Current source: **HW NOT VERIFIED**. No current firmware build or execution is recorded. Current cycle and memory results are not inferred from the historical run. The ESP-IDF validation project is in `tests/esp32/` and can be built with ESP-IDF 5.5.1 and its target toolchain using `idf.py build`.
 
 ## Limits
 

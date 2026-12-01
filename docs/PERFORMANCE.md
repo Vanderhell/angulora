@@ -2,9 +2,9 @@
 
 ## Historical ESP32-S3 run
 
-The recorded hardware run occurred on 2026-11-11 on an ESP32-S3 revision 0.2 at 240 MHz with a 40 MHz crystal. Toolchain: ESP-IDF 5.5.1 and Xtensa GCC 14.2.0; validation and production source used `-O2`. The firmware reported the all-nine marker (eight callable functions plus the public value type) and completed the API differential/boundary suite. It wrote only the tested application partition after inspecting the device layout, then restored and verified the prior application image; persistent data and other partitions were not written. Local port names, device serial identifiers and image hashes are intentionally omitted.
+The recorded hardware run occurred on 2026-11-11 on an ESP32-S3 revision 0.2 at 240 MHz with a 40 MHz crystal. Toolchain: ESP-IDF 5.5.1 and Xtensa GCC 14.2.0; validation and production source used `-O2`. The firmware reported the all-nine marker (eight callable functions plus the public value type) and completed the API differential/boundary suite. The run did not measure isolated per-API cycles, flash, static RAM or stack usage.
 
-This evidence is historical and applies to the pre-namespace source revision. The migrated production function bodies were verified unchanged, but the current namespaced revision has not been flashed or executed: **HW NOT VERIFIED**.
+This evidence is historical and applies to an earlier source revision. The current source has not been flashed or executed: **HW NOT VERIFIED**.
 
 ## Cycle method and results
 
@@ -51,4 +51,4 @@ These are observed maxima, not proven worst-case error bounds. The test’s host
 - No claim is made for other compiler options, link-time optimization, library subsets, or ESP32-S3 revisions.
 
 
-Current namespaced revision: cycles, isolated flash/RAM and stack are NOT MEASURED. The current ESP32-S3 validation firmware has not been built or run in this environment. A stack watermark is not a maximum-stack bound.
+Current-source cycles, isolated flash/RAM and stack are NOT MEASURED. The ESP32-S3 validation firmware has not been built or run for this revision. A stack watermark is not a maximum-stack bound.
