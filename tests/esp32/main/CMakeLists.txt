@@ -12,7 +12,7 @@ set(ANGULORA_AUDIT_SOURCE "${ANGULORA_ROOT}/tests/test_audit.c")
 
 idf_component_register(
     SRCS "main.c" "${ANGULORA_AUDIT_SOURCE}" ${ANGULORA_SOURCES}
-    INCLUDE_DIRS "${ANGULORA_ROOT}/include/angulora/trigonometry")
+    INCLUDE_DIRS "${ANGULORA_ROOT}/include")
 
 set_source_files_properties(${ANGULORA_SOURCES} "${ANGULORA_AUDIT_SOURCE}"
     PROPERTIES COMPILE_OPTIONS "-std=gnu99;-O2;-Wall;-Wextra;-Werror")
