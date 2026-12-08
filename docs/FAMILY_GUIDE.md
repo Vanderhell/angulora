@@ -18,7 +18,6 @@ Angulora is a portable C99 collection for integer and fixed-point angle, phase, 
 - Use `angulora_mod_phase_unwrap_i32` only when the shortest signed phase step is intended and each step is unambiguous; a half-turn delta is rejected.
 - Use Q16.16 signed degrees for calibrated motor angle. The function rejects results outside `int32_t`.
 - `angulora_cartesian_to_polar_q` accepts signed Q15 component raws, but returns radius as `int32_t` to hold diagonal magnitudes above `INT16_MAX`.
-- CORDIC phase values are approximations. The measured error distribution and test limitations are in `docs/PERFORMANCE.md` and `docs/TESTING.md`; they are not formal global bounds.
 
 ## Integration
 
@@ -29,5 +28,3 @@ Angulora is a portable C99 collection for integer and fixed-point angle, phase, 
 5. Run the CMake/CTest suite in the same compiler configuration as the application.
 
 ## Coverage and resource evidence
-
-All eight callable functions have direct checks in `tests/test_audit.c`; the ninth public entry is the `angulora_cpx_q` struct type and is checked through direct construction and use. This is deterministic boundary and differential testing, not exhaustive enumeration. Hardware cycles and linker-map memory figures are documented only when measured in `docs/PERFORMANCE.md`.

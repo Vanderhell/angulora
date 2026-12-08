@@ -4,7 +4,7 @@ The public count is eight callable functions plus the `angulora_cpx_q` value typ
 
 | Public symbol | Inputs and output | Success, failure, rounding and limits | Direct test |
 |---|---|---|---|
-| `angulora_bearing2_q` | Origin and target `int32_t` coordinates; output is counter-clockwise Q0.32 turns from +X. Coordinates may be any `int32_t`; same-scale coordinates are assumed. | Equal points return phase zero. Null output fails. CORDIC phase approximation; measured error campaign is in `docs/PERFORMANCE.md`, and is not a formal bound. | `test_audit.c`: axes, quadrants, equal points, extremes, 100,000 seeded origin/target pairs. |
+| `angulora_bearing2_q` | Origin and target `int32_t` coordinates; output is counter-clockwise Q0.32 turns from +X. Coordinates may be any `int32_t`; same-scale coordinates are assumed. | Equal points return phase zero. Null output fails. CORDIC phase approximation; the implementation does not specify a formal global error bound. | `test_audit.c`: axes, quadrants, equal points, extremes, 100,000 seeded origin/target pairs. |
 | `angulora_cartesian_to_polar_q` | Signed Q15 `int16_t` x/y; outputs `int32_t` nearest-even radius in raw Q15 units and Q0.32 phase. | Zero vector maps to radius/phase zero. Null or aliased output pointers fail without writing either result. CORDIC phase; exact cardinal phases. Radius is same-scale Euclidean norm and can exceed `INT16_MAX`. | `test_audit.c`: full axis/quadrant boundary set, 100,000 seeded pairs, radius oracle, null/alias checks. |
 | `angulora_cpx_q` | Public struct value `{ int32_t real; int32_t imag; }`; not a callable operation. | Represents signed Cartesian integer components. The type itself has no failure or rounding behavior. | `test_audit.c`: direct construction and field checks; also exercised as input to complex conversion. |
 | `angulora_cpx_to_polar_q` | `angulora_cpx_q` input; outputs nearest-integer `uint32_t` magnitude and counter-clockwise Q0.32 phase. | Output pointers must be non-null and distinct; failure preserves both. Zero maps to `(0,0)`. Magnitude is rounded to nearest-even. CORDIC phase. | `test_audit.c`: boundary Cartesian pairs, 100,000 seeded full-width pairs, magnitude/atan2 oracle, null/alias checks. |
@@ -24,4 +24,4 @@ The public count is eight callable functions plus the `angulora_cpx_q` value typ
 
 ## Verification limits
 
-CORDIC phase error statistics are measured on a deterministic, boundary-enriched campaign and are not proof of a global worst-case bound. Full input spaces are not exhaustively enumerated. Consult `docs/TESTING.md` and `docs/PERFORMANCE.md` for compiler, sanitizer, hardware and timing evidence.
+CORDIC output is an approximation. Applications requiring a formal error guarantee should account for the numerical limitations of the implementation.

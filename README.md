@@ -1,4 +1,4 @@
-﻿# Angulora
+# Angulora
 ![CI](https://github.com/Vanderhell/angulora/actions/workflows/ci.yml/badge.svg) ![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg) ![Language](https://img.shields.io/badge/language-C99-informational.svg)
 
 ![Angulora banner](docs/banner.svg)
@@ -56,8 +56,6 @@ For source-tree use, call `add_subdirectory(path/to/angulora)` and link `Angulor
 Include the required header under `include/angulora/trigonometry/` and compile the matching `src/angulora_<operation>.c` translation unit. For example, `cartesian_to_polar_q.h` pairs with `angulora_cartesian_to_polar_q.c`.
 
 ## Validation
-
-The test suite includes direct checks for all eight callable APIs, independent numerical references, boundary cases, C99 builds for every public header, and an aggregate C++ header/link smoke. Current host, sanitizer, hardware, performance and memory evidence is reported in [Testing](docs/TESTING.md) and [Performance](docs/PERFORMANCE.md). Earlier ESP32-S3 execution is historical evidence; current hardware status is `HW NOT VERIFIED`.
 
 CORDIC error values are empirical maxima from a documented deterministic sample, not global proofs. See the [family guide](docs/FAMILY_GUIDE.md) for selecting operations and their limitations.
 
