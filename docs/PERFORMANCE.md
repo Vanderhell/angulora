@@ -15,4 +15,4 @@ Measured on ESP32-S3 revision v0.2 at 240 MHz with ESP-IDF 5.5.1, Xtensa GCC 14.
 | `angulora_stepper_angle_from_steps_q` | 247.51 | 335.05 |
 | `angulora_stepper_microstep_phase_u32` | 245.01 | 232.01 |
 
-The harness reports 12,288 bytes configured main-task stack and 10,644 bytes minimum free in this run (1,644 observed bytes used); this is not a proven stack bound. Isolated library flash and static RAM contributions were not measured. These measurements do not apply to other compilers, optimization levels or clock settings.
+The harness reports 12,288 bytes configured main-task stack and 10,644 bytes minimum free in this run (1,644 observed bytes used); this is not a proven stack bound. The ESP-IDF validation map attributes 2,158 bytes of linked flash sections and 0 bytes of static RAM sections to the 8 linked Angulora production source objects. This is the source-object contribution in that validation image; it excludes runtime and test harness and is not a universal archive size. These measurements do not apply to other compilers, optimization levels or clock settings.
